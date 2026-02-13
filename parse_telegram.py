@@ -22,12 +22,13 @@ import sys
 from datetime import datetime, timezone
 
 from telethon import TelegramClient
+from telethon.sessions import StringSession
 from telethon.tl.types import User, Channel, Chat
 
 # ── Configuration ──────────────────────────────────────────────────────────────
-API_ID   = int(os.environ["TG_API_ID"])
-API_HASH = os.environ["TG_API_HASH"]
-SESSION  = "tg_session"
+API_ID         = 22251451
+API_HASH       = "08dde1a1f68703496b057aa2fb53aa42"
+STRING_SESSION = "1ApWapzMBu6Ttk5DwT9aRrR120xaJXe7C4tRrTDFG7sEAJySXuwpxEfR8wvWj01L7Qgne9xt41RnmTKAyetOLugxHn05SXqx5mayWA5Si0cEfxnI0aZE--HkAeG7p8GcU8OZFf05Cjozb8tIBPlX9UCI3eZag9yj6x4hF9U2DYJtaL-ZAWl1ooplnZBA7rjdNI0hOe_cnMOLuMxhlYXS-KVKifGRGISTwWe26QeAUk-y3liIA-B3Rl0bubQPU2hdbRYrtoclG0f9uCNolGjyNyMumIk5Ta9VHwYeRdyV1YOu3oiQKZkm6nBMqsfeQFciVs0frHUlTIvf5_29ZgQQcXX51CXnSxu0="
 
 GROUP_URL   = "https://t.me/producthackers"
 GROUP_ALIAS = "producthackers"
@@ -176,7 +177,7 @@ def save_excel(rows: list[dict], path: str) -> None:
 
 
 async def main() -> None:
-    async with TelegramClient(SESSION, API_ID, API_HASH) as client:
+    async with TelegramClient(StringSession(STRING_SESSION), API_ID, API_HASH) as client:
         rows = await parse_group(client)
 
     if not rows:
